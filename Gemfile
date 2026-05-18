@@ -4,6 +4,7 @@ ruby "~>3.0"
 
 gem "bootsnap", require: false
 gem "devise", "~> 5.0"
+gem "jbuilder"
 gem "image_processing", "~> 1.2"
 gem "kamal", require: false
 gem "pg", "~> 1.6"
@@ -21,9 +22,6 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 # Use sqlite3 as the database for Active Record
 # gem "sqlite3", ">= 2.1"
-
-# Build JSON APIs with ease [https://github.com/rails/jbuilder]
-# gem "jbuilder"
 
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
