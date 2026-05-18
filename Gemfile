@@ -4,6 +4,7 @@ ruby "~>3.0"
 
 gem "bootsnap", require: false
 gem "devise", "~> 5.0"
+gem "dotenv-rails", "~> 3.2"
 gem "jbuilder"
 gem "image_processing", "~> 1.2"
 gem "kamal", require: false
