@@ -24,14 +24,26 @@ RSpec.configure do |config|
       paths: {},
       servers: [
         {
+          url: 'http://localhost:3000'
+        },
+        {
           url: 'https://{defaultHost}',
           variables: {
             defaultHost: {
-              default: 'www.example.com'
+              default: ENV.fetch('HOST', 'www.example.com')
             }
           }
         }
-      ]
+      ],
+      components: {
+        securitySchemes: {
+          bearer_auth: {
+            type: :http,
+            scheme: :bearer,
+            bearerFormat: :jwt
+          }
+        }
+      }
     }
   }
 

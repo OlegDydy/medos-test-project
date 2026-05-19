@@ -7,3 +7,6 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+Admin.create(name: "Admin", email: ENV.fetch("ADMIN_EMAIL", "admin@example.com"),
+             password: ENV.fetch("ADMIN_PASSWORD", "admin1"))

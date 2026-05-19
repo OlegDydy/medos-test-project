@@ -1,0 +1,69 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/api/v1/sign_in":
+    post:
+      summary: Sign in
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          headers:
+            Authorization:
+              schema:
+                type: string
+                pattern: "(?-mix:\\ABearer [\\da-f]+\\.[\\da-f]+\\.[\\da-f]+\\z)"
+              description: Access token
+        '401':
+          description: Invalid credentials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user:
+                  type: object
+                  properties:
+                    email:
+                      type: string
+                      pattern: "(?-mix:\\A[^@\\s]+@[^@\\s]+\\z)"
+                    password:
+                      type: string
+                      minLength: 6
+                      maxLength: 128
+                  required:
+                  - email
+                  - password
+              required:
+              - user
+            examples:
+              sign_in:
+                summary: Sign in
+                value:
+                  user:
+                    email: user@example.com
+                    password: password
+  "/api/v1/sign_out":
+    delete:
+      summary: Sign out
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: success
+servers:
+- url: http://localhost:3000
+- url: https://{defaultHost}
+  variables:
+    defaultHost:
+      default: www.example.com
+components:
+  securitySchemes:
+    bearer_auth:
+      type: http
+      scheme: bearer
+      bearerFormat: jwt
