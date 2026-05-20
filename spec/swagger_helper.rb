@@ -42,7 +42,19 @@ RSpec.configure do |config|
             scheme: :bearer,
             bearerFormat: :jwt
           }
-        }
+        },
+        # schemas: {
+        #   Post: {
+        #     type: :object,
+        #     properties: {
+        #       id: { type: :integer },
+        #       name: { type: :string },
+        #       description: { type: :string, nullable: true },
+        #       date: { type: :string }
+        #     },
+        #     required: %w[id name date]
+        #   }
+        # }
       }
     }
   }

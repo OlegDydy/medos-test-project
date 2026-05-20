@@ -1,4 +1,3 @@
 @message = t('.success')
-json.partial! "common/response" do
-  json.partial! "models/admin/default.jbuilder", user: @user
-end
+json.partial! "common/response"
+json.data @user, partial: "models/user/default", as: :user
