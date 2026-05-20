@@ -7,16 +7,12 @@ paths:
   "/api/v1/sign_in":
     post:
       summary: Sign in
+      tags:
+      - Auth
       parameters: []
       responses:
         '200':
           description: Success
-          headers:
-            Authorization:
-              schema:
-                type: string
-                pattern: "(?-mix:\\ABearer [\\da-f]+\\.[\\da-f]+\\.[\\da-f]+\\z)"
-              description: Access token
         '401':
           description: Invalid credentials
       requestBody:
@@ -30,7 +26,7 @@ paths:
                   properties:
                     email:
                       type: string
-                      pattern: "(?-mix:\\A[^@\\s]+@[^@\\s]+\\z)"
+                      format: email
                     password:
                       type: string
                       minLength: 6
@@ -50,11 +46,209 @@ paths:
   "/api/v1/sign_out":
     delete:
       summary: Sign out
+      tags:
+      - Auth
       security:
       - bearer_auth: []
       responses:
         '200':
           description: success
+  "/api/v1/tasks":
+    get:
+      summary: list tasks
+      parameters:
+      - name: page
+        in: query
+        default: 1
+        schema:
+          type: integer
+      - name: q[status_in][]
+        in: query
+        schema:
+          type: array
+          items:
+            enum:
+            - new
+            - in_progress
+            - complete
+      - name: q[date_gteq]
+        in: query
+        schema:
+          type: string
+          format: date-time
+      - name: q[date_lteq]
+        in: query
+        schema:
+          type: string
+          format: date-time
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                    - status: 200
+                      data:
+                        id: 1
+                        status: new
+                        title: New task
+                        date: '2026-01-01T12:51:00.000Z'
+                    pagination:
+                      page: 1
+                      totalPages: 1
+                      perPage: 24
+        '401':
+          description: Unauthorized
+    post:
+      summary: create task
+      parameters: []
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                      id: 1
+                      status: new
+                      title: New task
+                      date: '2026-01-01T12:51:00.000Z'
+        '401':
+          description: Unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                date:
+                  type: string
+                  format: date-time
+                status:
+                  enum:
+                  - new
+                  - in_progress
+                  - complete
+              required:
+              - name
+              - date
+            examples:
+              New task:
+                summary: create task
+                value:
+                  name: New Task
+                  description: ''
+                  date: '2026-01-01T12:51:00Z'
+                  status: new
+  "/api/v1/tasks/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: Task id
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: show task
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                      id: 1
+                      status: new
+                      title: New task
+                      date: '2026-01-01T12:51:00.000Z'
+        '404':
+          description: not found
+        '401':
+          description: unauthorized
+    patch:
+      summary: update task
+      parameters: []
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                      id: 1
+                      status: new
+                      title: New task
+                      date: '2026-01-01T12:51:00.000Z'
+        '400':
+          description: bad request
+        '404':
+          description: not found
+        '401':
+          description: unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                date:
+                  type: string
+                  format: date-time
+                status:
+                  enum:
+                  - new
+                  - in_progress
+                  - complete
+              required:
+              - name
+              - date
+    delete:
+      summary: delete task
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    message: Task successfully deleted
+        '400':
+          description: not found
+        '401':
+          description: unauthorized
 servers:
 - url: http://localhost:3000
 - url: https://{defaultHost}
