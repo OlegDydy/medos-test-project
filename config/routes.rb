@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   authenticated :user do
     scope "/api/v1", module: "api/v1" do
       resources :tasks, only: %i[index show create update destroy]
+      get :tags, to: "tags#index"
     end
   end
 end

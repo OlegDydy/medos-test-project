@@ -53,6 +53,23 @@ paths:
       responses:
         '200':
           description: success
+  "/api/v1/tags":
+    get:
+      summary: list all tags
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                    - tag-1
+                    - tag-2
   "/api/v1/tasks":
     get:
       summary: list tasks
@@ -99,6 +116,9 @@ paths:
                         status: new
                         title: New task
                         date: '2026-01-01T12:51:00.000Z'
+                        tags:
+                        - scheduled
+                        - call
                     pagination:
                       page: 1
                       totalPages: 1
@@ -124,6 +144,9 @@ paths:
                       status: new
                       title: New task
                       date: '2026-01-01T12:51:00.000Z'
+                      tags:
+                      - scheduled
+                      - call
         '401':
           description: Unauthorized
       requestBody:
@@ -144,6 +167,10 @@ paths:
                   - new
                   - in_progress
                   - complete
+                tags:
+                  type: array
+                  items:
+                    type: string
               required:
               - name
               - date
@@ -155,6 +182,9 @@ paths:
                   description: ''
                   date: '2026-01-01T12:51:00Z'
                   status: new
+                  tags:
+                  - scheduled
+                  - call
   "/api/v1/tasks/{id}":
     parameters:
     - name: id
@@ -181,6 +211,9 @@ paths:
                       status: new
                       title: New task
                       date: '2026-01-01T12:51:00.000Z'
+                      tags:
+                      - scheduled
+                      - call
         '404':
           description: not found
         '401':
@@ -204,6 +237,9 @@ paths:
                       status: new
                       title: New task
                       date: '2026-01-01T12:51:00.000Z'
+                      tags:
+                      - scheduled
+                      - call
         '400':
           description: bad request
         '404':
@@ -228,6 +264,10 @@ paths:
                   - new
                   - in_progress
                   - complete
+                tags:
+                  type: array
+                  items:
+                    type: string
               required:
               - name
               - date

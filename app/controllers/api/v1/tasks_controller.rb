@@ -51,10 +51,10 @@ class Api::V1::TasksController < Api::AuthenticatedController
   end
 
   def create_params
-    params.permit(:name, :description, :status, :date)
+    params.permit(:name, :description, :status, :date, tags: [])
   end
 
   def update_params
-    params.permit(:name, :description, :status, :date)
+    params.permit(:name, :description, :status, :date, tags: [])
   end
 end
