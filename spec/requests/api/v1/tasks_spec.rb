@@ -2,12 +2,13 @@ require "swagger_helper"
 
 RSpec.describe "tasks", type: :request do
   basic_example = {
-    "status": 200,
-    "data": {
-      "id": 1,
-      "status": "new",
-      "title": "New task",
-      "date": "2026-01-01T12:51:00.000Z"
+    "status" => 200,
+    "data" => {
+      "id" => 1,
+      "status" => "new",
+      "title" => "New task",
+      "date" => "2026-01-01T12:51:00.000Z",
+      "tags" => [ "scheduled", "call" ]
     }
   }
 
@@ -22,7 +23,7 @@ RSpec.describe "tasks", type: :request do
       response 200, "successful" do
         example 'application/json', :example, {
           "status": 200,
-          "data": [basic_example],
+          "data": [ basic_example ],
           "pagination": { "page": 1, "totalPages": 1, "perPage": 24 }
         }
 
@@ -42,7 +43,8 @@ RSpec.describe "tasks", type: :request do
           name: { type: :string },
           description: { type: :string },
           date: { type: :string, format: "date-time" },
-          status: { enum: %w[new in_progress complete] }
+          status: { enum: %w[new in_progress complete] },
+          tags: { type: :array, items: { type: :string } }
         },
         required: %w[name date]
       }
@@ -50,7 +52,8 @@ RSpec.describe "tasks", type: :request do
         name: 'New Task',
         description: '',
         date: '2026-01-01T12:51:00Z',
-        status: 'new'
+        status: 'new',
+        tags: [ "scheduled", "call" ]
       }
       security [ bearer_auth: [] ]
 
@@ -99,7 +102,8 @@ RSpec.describe "tasks", type: :request do
           name: { type: :string },
           description: { type: :string },
           date: { type: :string, format: "date-time" },
-          status: { enum: %w[new in_progress complete] }
+          status: { enum: %w[new in_progress complete] },
+          tags: { type: :array, items: { type: :string } }
         },
         required: %w[name date]
       }
@@ -112,7 +116,8 @@ RSpec.describe "tasks", type: :request do
             name: "New task",
             description: "description",
             date: "2026-01-01T12:50:00",
-            status: "new"
+            status: "new",
+            tags: [ "scheduled", "call" ]
           }
         end
 

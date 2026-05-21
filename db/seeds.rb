@@ -10,3 +10,7 @@
 
 Admin.create(name: "Admin", email: ENV.fetch("ADMIN_EMAIL", "admin@example.com"),
              password: ENV.fetch("ADMIN_PASSWORD", "admin1"))
+
+Tag.create(name: "отчетность", system: true)
+Tag.create(name: "операции", system: true)
+Tag.create(name: "звонок", system: true)
