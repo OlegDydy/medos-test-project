@@ -12,7 +12,10 @@ Rails.application.routes.draw do
 
   authenticated :user do
     scope "/api/v1", module: "api/v1" do
+      get "tasks/calendar", to: "tasks#calendar"
       resources :tasks, only: %i[index show create update destroy]
+      resources :master_tasks, only: %i[index show create update]
+
       get :tags, to: "tags#index"
     end
   end

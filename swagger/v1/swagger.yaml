@@ -53,6 +53,257 @@ paths:
       responses:
         '200':
           description: success
+  "/api/v1/master_tasks":
+    get:
+      summary: list master tasks
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                    - status: 200
+                      data:
+                        id: 1
+                        title: New repeat task
+                        description:
+                        start_at: '2026-06-09T12:51:00.000Z'
+                        repeat: dates
+                        schedule:
+                        - day: 9
+                          month: 6
+                        tags:
+                        - scheduled
+                        - special
+    post:
+      summary: create task
+      parameters: []
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                      id: 1
+                      title: New repeat task
+                      description:
+                      start_at: '2026-06-09T12:51:00.000Z'
+                      repeat: dates
+                      schedule:
+                      - day: 9
+                        month: 6
+                      tags:
+                      - scheduled
+                      - special
+        '401':
+          description: Unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                start_at:
+                  type: string
+                  format: date-time
+                repeat:
+                  type: string
+                  enum:
+                  - even
+                  - odd
+                  - every_day
+                  - every_month
+                  - dates
+                schedule:
+                  anyOf:
+                  - description: For `dates` variant
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        day:
+                          type: integer
+                          minimum: 1
+                          maximum: 31
+                        month:
+                          type: integer
+                          minimum: 1
+                          maximum: 12
+                      required:
+                      - day
+                      - month
+                  - type: array
+                    items:
+                      type: number
+                tags:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - name
+              - start_at
+            examples:
+              New task:
+                summary: create task
+                value:
+                  name: New repeated Task
+                  description: ''
+                  start_at: '2026-06-09T12:51:00Z'
+                  repeat: dates
+                  schedule:
+                  - day: 9
+                    month: 6
+                  tags:
+                  - scheduled
+                  - special
+  "/api/v1/master_tasks/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: Task id
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: show task
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                      id: 1
+                      title: New repeat task
+                      description:
+                      start_at: '2026-06-09T12:51:00.000Z'
+                      repeat: dates
+                      schedule:
+                      - day: 9
+                        month: 6
+                      tags:
+                      - scheduled
+                      - special
+        '404':
+          description: not found
+        '401':
+          description: unauthorized
+    patch:
+      summary: update task
+      parameters: []
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                      id: 1
+                      title: New repeat task
+                      description:
+                      start_at: '2026-06-09T12:51:00.000Z'
+                      repeat: dates
+                      schedule:
+                      - day: 9
+                        month: 6
+                      tags:
+                      - scheduled
+                      - special
+        '400':
+          description: bad request
+        '404':
+          description: not found
+        '401':
+          description: unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                start_at:
+                  type: string
+                  format: date-time
+                close_at:
+                  type: string
+                  format: date-time
+                repeat:
+                  type: string
+                  enum:
+                  - even
+                  - odd
+                  - every_day
+                  - every_month
+                  - dates
+                schedule:
+                  anyOf:
+                  - description: For `dates` variant
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        day:
+                          type: integer
+                          minimum: 1
+                          maximum: 31
+                        month:
+                          type: integer
+                          minimum: 1
+                          maximum: 12
+                      required:
+                      - day
+                      - month
+                  - type: array
+                    items:
+                      type: number
+                tags:
+                  type: array
+                  items:
+                    type: string
+            examples:
+              New task:
+                summary: update task
+                value:
+                  name: New repeated Task
+                  description: ''
+                  start_at: '2026-06-09T12:51:00Z'
+                  repeat: dates
+                  schedule:
+                  - day: 9
+                    month: 6
+                  tags:
+                  - scheduled
+                  - special
   "/api/v1/tags":
     get:
       summary: list all tags
@@ -84,6 +335,7 @@ paths:
         schema:
           type: array
           items:
+            type: string
             enum:
             - new
             - in_progress
@@ -110,15 +362,10 @@ paths:
                   value:
                     status: 200
                     data:
-                    - status: 200
-                      data:
-                        id: 1
-                        status: new
-                        title: New task
-                        date: '2026-01-01T12:51:00.000Z'
-                        tags:
-                        - scheduled
-                        - call
+                    - id: 1
+                      name: Test Task
+                      status: new
+                      date: '2026-01-01T12:51:00.000+0300'
                     pagination:
                       page: 1
                       totalPages: 1
@@ -142,8 +389,10 @@ paths:
                     data:
                       id: 1
                       status: new
-                      title: New task
-                      date: '2026-01-01T12:51:00.000Z'
+                      name: New task
+                      description:
+                      date: '2026-01-01T12:51:00.000+0300'
+                      master_task_id:
                       tags:
                       - scheduled
                       - call
@@ -163,10 +412,14 @@ paths:
                   type: string
                   format: date-time
                 status:
+                  type: string
                   enum:
                   - new
                   - in_progress
                   - complete
+                  - cancelled
+                master_task_id:
+                  type: integer
                 tags:
                   type: array
                   items:
@@ -182,6 +435,7 @@ paths:
                   description: ''
                   date: '2026-01-01T12:51:00Z'
                   status: new
+                  master_task_id:
                   tags:
                   - scheduled
                   - call
@@ -209,8 +463,10 @@ paths:
                     data:
                       id: 1
                       status: new
-                      title: New task
-                      date: '2026-01-01T12:51:00.000Z'
+                      name: New task
+                      description:
+                      date: '2026-01-01T12:51:00.000+0300'
+                      master_task_id:
                       tags:
                       - scheduled
                       - call
@@ -235,8 +491,10 @@ paths:
                     data:
                       id: 1
                       status: new
-                      title: New task
-                      date: '2026-01-01T12:51:00.000Z'
+                      name: New task
+                      description:
+                      date: '2026-01-01T12:51:00.000+0300'
+                      master_task_id:
                       tags:
                       - scheduled
                       - call
@@ -260,10 +518,14 @@ paths:
                   type: string
                   format: date-time
                 status:
+                  type: string
                   enum:
                   - new
                   - in_progress
                   - complete
+                  - cancelled
+                master_task_id:
+                  type: integer
                 tags:
                   type: array
                   items:
@@ -289,6 +551,47 @@ paths:
           description: not found
         '401':
           description: unauthorized
+  "/api/v1/tasks/calendar":
+    get:
+      summary: calendar
+      parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date-time
+        required: true
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date-time
+        required: true
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                    - status: 200
+                      data:
+                        id: 1
+                        status: new
+                        name: New task
+                        description:
+                        date: '2026-01-01T12:51:00.000+0300'
+                        master_task_id:
+                        tags:
+                        - scheduled
+                        - call
+        '401':
+          description: Unauthorized
 servers:
 - url: http://localhost:3000
 - url: https://{defaultHost}
