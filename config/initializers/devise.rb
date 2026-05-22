@@ -82,14 +82,14 @@ Devise.setup do |config|
   # config.http_authenticatable = %i[database]
   config.jwt do |jwt|
     jwt.dispatch_requests = [
-      [ "POST", %r{^/admin/v1/sign_in$} ],
+      [ "POST", %r{^/admin/sign_in$} ],
       [ "POST", %r{^/api/v1/sign_in$} ]
     ]
     jwt.revocation_requests = [
-      [ "DELETE", %r{^/admin/v1/sign_out$} ],
+      [ "DELETE", %r{^/admin/sign_out$} ],
       [ "DELETE", %r{^/api/v1/sign_out$} ]
     ]
-    jwt.expiration_time = 30.minutes.to_i
+    jwt.expiration_time = 1.day.to_i
 
     jwt.secret = ENV.fetch("DEVISE_JWT_SECRET_KEY")
     # TODO: Production

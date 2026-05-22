@@ -1,4 +1,4 @@
-class Api::V1::MasterTasksController < ApplicationController
+class Api::V1::MasterTasksController < Api::AuthenticatedController
   before_action :find_task, only: %i[show update]
 
   def index
