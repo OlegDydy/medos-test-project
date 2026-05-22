@@ -1,15 +1,11 @@
 class Users::SessionsController < Devise::SessionsController
   respond_to :json
 
-  def create
-    super()
-  end
-
   private
 
   def respond_with(resource, _opt = {})
-    token = request.env["warden-jwt_auth.token"]
-    headers["Authorization"] = token
+    @token = request.env["warden-jwt_auth.token"]
+    headers["Authorization"] = @token
     @user = resource
 
     render :create, status: :ok

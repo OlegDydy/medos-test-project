@@ -1,0 +1,58 @@
+---
+services:
+  app:
+    build: .
+    environment:
+      DB_HOST: postgresql
+      DB_USER: staging_user
+      DB_PASS: staging_password
+      DB_NAME: medos_staging
+      DB_PORT: 5432
+
+      HOST: "localhost"
+      PORT: "3000"
+      ALLOWED_ORIGINS: "localhost:3000"
+
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin1
+
+      MAIL_HOST: example.com
+      MAIL_USERNAME: mailbox-user
+      MAIL_PASSWORD: mailbox-password
+
+      DEVISE_MAIL_FROM: no-reply@example.com
+      # TODO: Для реального приложения так делать не надо
+      SECRET_KEY_BASE: "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      DEVISE_JWT_SECRET_KEY: "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgresql
+
+  postgresql:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: medos_staging
+      POSTGRES_USER: staging_user
+      # TODO: POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_PASSWORD: staging_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # redis:
+  #   image: valkey:9-fips
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - "./custom-valkey.conf:/tmp/valkey.conf:ro"
+  #   command: valkey-server /tmp/valkey.conf
+
+  # TODO: Для реальных приложений лучше использовать secrets
+  # secrets:
+  #    db_password:
+  #      file: db_password.txt
+
+volumes:
+  postgres_data:

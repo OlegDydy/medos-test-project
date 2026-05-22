@@ -1,24 +1,18 @@
-# README
+# Тестовое задание Medos
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+TODO лист с периодическими задачами
 
-Things you may want to cover:
+## Вход
 
-* Ruby version
+Вход осуществляется при помощи эндпоинтов `/sign_in`. При входе JWT токен отдается через заголовок `Authorization` после слова `Bearer`.
 
-* System dependencies
+## Развертывание
 
-* Configuration
+Для развертывания приложения необходимо сделать следующее:
 
-* Database creation
+1. Запустить докер с образом: `docker compose up`
+2. Открыть OpenAPI документацию `http://localhost:3000/api-docs`
+3. Залогинится как Администратор при помощи кредов: `admin@example.com` + пароль `admin1`. Креды можно настроить через переменные окружения: `ADMIN_EMAIL`, `ADMIN_PASSWORD` при первом запуске.
+4. Создать пользователя в эндпоинте `POST /admin/users`.
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+После этого можно будет войти в пользовательскую часть приложения `/api/v1/sign_in`

@@ -1,4 +1,4 @@
-class Api::V1::TagsController < ApplicationController
+class Api::V1::TagsController < Api::AuthenticatedController
   def index
     @tags = Tag.order(:name).all
     render :index

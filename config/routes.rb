@@ -10,6 +10,12 @@ Rails.application.routes.draw do
   # root "posts#index"
   get "up" => "rails/health#show", as: :rails_health_check
 
+  authenticated :admin do
+    scope "/admin", module: "admins" do
+      resources :users, only: %i[index show create update destroy]
+    end
+  end
+
   authenticated :user do
     scope "/api/v1", module: "api/v1" do
       get "tasks/calendar", to: "tasks#calendar"

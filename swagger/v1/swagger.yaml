@@ -4,6 +4,55 @@ info:
   title: API V1
   version: v1
 paths:
+  "/admin/sign_in":
+    post:
+      summary: Sign in
+      tags:
+      - Admin
+      parameters: []
+      responses:
+        '200':
+          description: Success
+        '401':
+          description: Invalid credentials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                admin:
+                  type: object
+                  properties:
+                    email:
+                      type: string
+                      format: email
+                    password:
+                      type: string
+                      minLength: 6
+                      maxLength: 128
+                  required:
+                  - email
+                  - password
+              required:
+              - admin
+            examples:
+              sign_in:
+                summary: Sign in
+                value:
+                  admin:
+                    email: admin@example.com
+                    password: password
+  "/admin/sign_out":
+    delete:
+      summary: Sign out
+      tags:
+      - Admin
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: success
   "/api/v1/sign_in":
     post:
       summary: Sign in
@@ -53,6 +102,176 @@ paths:
       responses:
         '200':
           description: success
+  "/admin/users":
+    get:
+      summary: list users
+      tags:
+      - Admin
+      parameters:
+      - name: page
+        in: query
+        default: 1
+        schema:
+          type: integer
+      - name: q[email_in][]
+        in: query
+        schema:
+          type: array
+          items:
+            type: string
+      - name: q[email_matches]
+        in: query
+        schema:
+          type: string
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    data:
+                    - id: 1
+                      email: user-1@example.com
+                      password: password
+                    pagination:
+                      page: 1
+                      totalPages: 1
+                      perPage: 24
+        '401':
+          description: Unauthorized
+    post:
+      summary: create user
+      tags:
+      - Admin
+      parameters: []
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    id: 1
+                    email: user-1@example.com
+                    password: password
+        '401':
+          description: Unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                name:
+                  type: string
+              required:
+              - email
+              - password
+              - name
+            examples:
+              New user:
+                summary: create user
+                value:
+                  email: user@example.com
+                  password: password
+                  name: New User
+  "/admin/users/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: User id
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: show user
+      tags:
+      - Admin
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    id: 1
+                    email: user-1@example.com
+                    password: password
+        '404':
+          description: not found
+        '401':
+          description: unauthorized
+    patch:
+      summary: update user
+      tags:
+      - Admin
+      parameters: []
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    id: 1
+                    email: user-1@example.com
+                    password: password
+        '400':
+          description: bad request
+        '404':
+          description: not found
+        '401':
+          description: unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                name:
+                  type: string
+    delete:
+      summary: delete user
+      tags:
+      - Admin
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              examples:
+                example:
+                  value:
+                    status: 200
+                    message: User destroyed
+        '400':
+          description: not found
+        '401':
+          description: unauthorized
   "/api/v1/master_tasks":
     get:
       summary: list master tasks
