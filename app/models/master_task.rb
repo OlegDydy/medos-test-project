@@ -39,7 +39,7 @@ class MasterTask < ApplicationRecord
       [ schedule.first.to_i ]
     when "dates"
       schedule.map do |item|
-        month, day = item.split("-")
+        month, day = item.split("-").map(&:to_i)
         { month: month, day: day }
       end
     end
@@ -83,6 +83,6 @@ class MasterTask < ApplicationRecord
   end
 
   def check_schedule
-    errors.add(:schedule, :must_change_together) unless schedule_changed?
+    errors.add(:schedule, :must_change_together) if ![ "even", "odd" ].include?(repeat) && schedule.blank?
   end
 end

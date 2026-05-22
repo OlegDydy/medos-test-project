@@ -44,7 +44,7 @@ class VirtualTasksService
   end
 
   def all_task_dates(master, from, to)
-    master_range = master.start_at..master.close_at
+    master_range = master.start_at.to_date..master.close_at&.to_date
 
     period = (from.to_date..to.to_date)
     period = if master_range.end
