@@ -45,8 +45,8 @@ class Api::V1::MasterTasksController < ApplicationController
   end
 
   def permit_schedule(repeat)
-    if (repeat == "dates")
-      params.permit(schedule: [:day, :month])
+    if repeat == "dates"
+      params.permit(schedule: [ :day, :month ])
     else
       params.permit(schedule: [])
     end

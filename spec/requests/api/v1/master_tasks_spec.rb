@@ -45,7 +45,7 @@ RSpec.describe "Api::V1::MasterTasks", type: :request do
                   type: :object,
                   properties: {
                     day: { type: :integer, minimum: 1, maximum: 31 },
-                    month: { type: :integer, minimum: 1, maximum: 12 },
+                    month: { type: :integer, minimum: 1, maximum: 12 }
                   },
                   required: %w[day month]
                 }
@@ -62,7 +62,7 @@ RSpec.describe "Api::V1::MasterTasks", type: :request do
         description: '',
         start_at: '2026-06-09T12:51:00Z',
         repeat: 'dates',
-        schedule: [{ day: 9, month: 6 }],
+        schedule: [ { day: 9, month: 6 } ],
         tags: [ "scheduled", "special" ]
       }
       security [ bearer_auth: [] ]
@@ -123,7 +123,7 @@ RSpec.describe "Api::V1::MasterTasks", type: :request do
                   type: :object,
                   properties: {
                     day: { type: :integer, minimum: 1, maximum: 31 },
-                    month: { type: :integer, minimum: 1, maximum: 12 },
+                    month: { type: :integer, minimum: 1, maximum: 12 }
                   },
                   required: %w[day month]
                 }
@@ -139,7 +139,7 @@ RSpec.describe "Api::V1::MasterTasks", type: :request do
         description: '',
         start_at: '2026-06-09T12:51:00Z',
         repeat: 'dates',
-        schedule: [{ day: 9, month: 6 }],
+        schedule: [ { day: 9, month: 6 } ],
         tags: [ "scheduled", "special" ]
       }
       security [ bearer_auth: [] ]

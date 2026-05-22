@@ -2,7 +2,6 @@ require 'swagger_helper'
 
 RSpec.describe 'users/sessions', type: :request do
   path '/api/v1/sign_in' do
-
     post('Sign in') do
       tags "Auth"
 
@@ -36,7 +35,6 @@ RSpec.describe 'users/sessions', type: :request do
   end
 
   path '/api/v1/sign_out' do
-
     delete('Sign out') do
       tags "Auth"
 
