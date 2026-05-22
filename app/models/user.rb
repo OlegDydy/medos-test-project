@@ -3,4 +3,5 @@ class User < ApplicationRecord
     jwt_revocation_strategy: JwtDenylist
 
   has_many :tasks
+  has_many :master_tasks
 end
