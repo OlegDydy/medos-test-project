@@ -6,7 +6,7 @@ gem "bootsnap", require: false
 gem "devise", "~> 5.0"
 gem "devise-jwt", "~> 0.13.0"
 gem "dotenv-rails", "~> 3.2"
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
 gem "jbuilder"
 gem "kamal", require: false
 gem "kaminari", "~> 1.2"
